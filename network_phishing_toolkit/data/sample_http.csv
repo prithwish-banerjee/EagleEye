@@ -1,0 +1,3 @@
+method,path,status,visibility,sample_label
+GET,/example,200,Readable in HTTP demonstration,Synthetic metadata
+POST,/login,403,Readable in HTTP demonstration,Synthetic metadata

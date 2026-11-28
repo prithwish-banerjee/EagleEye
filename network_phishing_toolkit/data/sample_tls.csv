@@ -1,0 +1,3 @@
+metadata_type,visible,limitation,sample_label
+TLS ClientHello,Handshake type and versions,Application content not readable,Synthetic metadata
+TLS ServerHello,Handshake metadata,Certificate metadata may be visible,Synthetic metadata

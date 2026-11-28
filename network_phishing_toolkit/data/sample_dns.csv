@@ -1,0 +1,3 @@
+query,response,sample_label
+example.invalid,synthetic response,Demonstration DNS only
+update.example.invalid,synthetic response,Demonstration DNS only

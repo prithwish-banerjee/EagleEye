@@ -1,0 +1,38 @@
+[
+  {
+    "title": "Account Security Warning",
+    "sender": "Security Team <alerts@account-secure.example>",
+    "body": "URGENT: Your account will be suspended immediately. Verify your password within 24 hours using this account login link: http://verify-account.example-secure.test/login",
+    "warnings": [
+      "Urgent threat of suspension",
+      "Requests password verification",
+      "Suspicious login link",
+      "Sender domain does not match a verified organisation"
+    ],
+    "response": "Do not open the link or enter credentials. Open the organisation's official portal yourself and report the message to IT."
+  },
+  {
+    "title": "Delivery Notification",
+    "sender": "Parcel Desk <updates@delivery-alert.example>",
+    "body": "Your parcel could not be delivered. Action required: pay a 2.99 processing fee at http://tracking.example-delivery.test before 18:00.",
+    "warnings": [
+      "Unexpected payment request",
+      "Strict deadline",
+      "Suspicious tracking link",
+      "Delivery sender domain is not verified"
+    ],
+    "response": "Do not pay or open the link. Check the carrier through its official app or website and report suspicious communications."
+  },
+  {
+    "title": "Document Sharing Request",
+    "sender": "Human Resources <hr@document-share.example>",
+    "body": "Kindly sign in with your company password to review the attached confidential document: http://secure-document.example-share.test.",
+    "warnings": [
+      "Unexpected shared document",
+      "Suspicious attachment-style request",
+      "False organisation identity",
+      "Requests company credentials"
+    ],
+    "response": "Do not sign in. Verify the request with HR through an official contact method and report it to IT."
+  }
+]
