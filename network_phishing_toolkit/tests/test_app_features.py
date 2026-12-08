@@ -2,15 +2,20 @@ from pathlib import Path
 
 from streamlit.testing.v1 import AppTest
 
-from pages import project_report
+from modules import report_generator
 
 
 APP_PATH = Path(__file__).resolve().parents[1] / "app.py"
+PAGE_PATHS = {
+    "Phishing Message Analyzer": "pages/phishing_analyzer.py",
+    "Phishing Awareness Training": "pages/awareness_training.py",
+    "Project Report and Evidence": "pages/project_report.py",
+}
 
 
 def _open_page(page_name):
     app = AppTest.from_file(str(APP_PATH), default_timeout=20).run()
-    app.sidebar.radio[0].set_value(page_name).run()
+    app.switch_page(PAGE_PATHS[page_name]).run()
     assert not app.exception
     return app
 
@@ -30,8 +35,6 @@ def test_phishing_analyser_submits_offline_message():
 def test_awareness_quiz_accepts_submission():
     app = _open_page("Phishing Awareness Training")
     for question in app.radio:
-        if question.label == "Navigation":
-            continue
         question.set_value(question.options[0])
     next(button for button in app.button if button.label == "Submit quiz").click().run()
 
@@ -40,7 +43,7 @@ def test_awareness_quiz_accepts_submission():
 
 
 def test_report_page_generates_report_in_temporary_location(tmp_path, monkeypatch):
-    original_generator = project_report.generate_project_report
+    original_generator = report_generator.generate_project_report
     report_file = tmp_path / "ui-report.pdf"
 
     def generate_report(output_path, traffic=None, phishing_examples=None):
@@ -48,7 +51,7 @@ def test_report_page_generates_report_in_temporary_location(tmp_path, monkeypatc
             report_file, traffic=traffic, phishing_examples=phishing_examples,
         )
 
-    monkeypatch.setattr(project_report, "generate_project_report", generate_report)
+    monkeypatch.setattr(report_generator, "generate_project_report", generate_report)
     app = _open_page("Project Report and Evidence")
     next(button for button in app.button if button.label == "Generate project report").click().run()
 

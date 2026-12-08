@@ -27,3 +27,7 @@ def render():
     st.dataframe(pd.read_csv(DATA_DIR / "sample_http.csv"), use_container_width=True)
     st.subheader("Demonstration TLS metadata")
     st.dataframe(pd.read_csv(DATA_DIR / "sample_tls.csv"), use_container_width=True)
+
+
+if __name__ == "__main__":
+    render()

@@ -1,6 +1,7 @@
 from pathlib import Path
 from io import StringIO
 import ipaddress
+import os
 import shutil
 import subprocess
 import pandas as pd
@@ -72,11 +73,18 @@ def load_sample_traffic():
 def analyse_pcap(pcap_path):
     """Analyse an uploaded capture with TShark; never substitute sample traffic."""
     tshark = shutil.which("tshark")
+    if not tshark and os.name == "nt":
+        install_path = Path(os.environ.get("ProgramFiles", r"C:\Program Files"))
+        candidate = install_path / "Wireshark" / "tshark.exe"
+        if candidate.is_file():
+            tshark = str(candidate)
     if not tshark:
         raise PacketAnalysisError(
             "TShark was not found. Install Wireshark with TShark enabled and ensure "
-            "tshark is available on PATH; no synthetic traffic was substituted."
+            "tshark is available on PATH or in its standard Windows install location; "
+            "no synthetic traffic was substituted."
         )
+    tshark = str(Path(tshark).resolve())
 
     capture = Path(pcap_path)
     if not capture.is_file():

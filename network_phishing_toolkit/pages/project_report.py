@@ -73,3 +73,7 @@ def render():
         "man-in-the-middle attacks, scan unauthorised networks or send the fictional "
         "messages to real users. Sanitise private identifiers before reporting."
     )
+
+
+if __name__ == "__main__":
+    render()

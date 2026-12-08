@@ -112,3 +112,7 @@ def render():
         ["TLS handshake", "`tls`", "Record ClientHello/ServerHello fields; application content stays encrypted."],
         ["HTTP/HTTPS comparison", "`tcp.port == 80` / `tcp.port == 443` plus protocol filters", "Compare only observed metadata and note that port alone does not establish protocol."],
     ], columns=["Evidence item", "Wireshark filter", "Observation to record"]))
+
+
+if __name__ == "__main__":
+    render()

@@ -66,3 +66,7 @@ def render():
                 st.markdown(f"- {warning}")
             st.markdown("**Correct employee response**")
             st.write(item["response"])
+
+
+if __name__ == "__main__":
+    render()

@@ -76,3 +76,7 @@ def render():
                 st.success(f"{index + 1}. Correct — {explanation}")
             else:
                 st.error(f"{index + 1}. Correct answer: {options[correct]} — {explanation}")
+
+
+if __name__ == "__main__":
+    render()

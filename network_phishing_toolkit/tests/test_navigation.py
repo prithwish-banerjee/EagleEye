@@ -4,22 +4,23 @@ from streamlit.testing.v1 import AppTest
 
 
 APP_PATH = Path(__file__).resolve().parents[1] / "app.py"
-PAGE_NAMES = [
-    "Dashboard",
-    "Network Traffic Analysis",
-    "HTTP vs HTTPS Analysis",
-    "Phishing Message Analyzer",
-    "Phishing Awareness Training",
-    "Security Recommendations",
-    "Project Report and Evidence",
-]
+PAGES = {
+    "pages/dashboard.py": "Security Operations Overview",
+    "pages/traffic_analysis.py": "Network Traffic Analysis",
+    "pages/http_https.py": "HTTP vs HTTPS Analysis",
+    "pages/phishing_analyzer.py": "Phishing Message Analyzer",
+    "pages/awareness_training.py": "Phishing Awareness Training",
+    "pages/recommendations.py": "Security Recommendations",
+    "pages/project_report.py": "Project Report and Evidence",
+}
 
 
 def test_navigation_renders_all_pages_without_exceptions():
     app = AppTest.from_file(str(APP_PATH), default_timeout=20).run()
     assert not app.exception
+    assert app.title[0].value == PAGES["pages/dashboard.py"]
 
-    navigation = app.sidebar.radio[0]
-    for page_name in PAGE_NAMES:
-        navigation.set_value(page_name).run()
-        assert not app.exception, f"Navigation to {page_name} raised an exception"
+    for page_path, title in PAGES.items():
+        app.switch_page(page_path).run()
+        assert not app.exception, f"Navigation to {page_path} raised an exception"
+        assert app.title[0].value == title

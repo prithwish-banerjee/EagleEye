@@ -76,3 +76,7 @@ def render():
         "**Method:** synthetic CSV data is available without Wireshark; authorised "
         "PCAP/PCAPNG files may be analysed with local TShark. IP addresses are sanitised."
     )
+
+
+if __name__ == "__main__":
+    render()

@@ -22,27 +22,18 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-from pages import (
-    dashboard,
-    traffic_analysis,
-    http_https,
-    phishing_analyzer,
-    awareness_training,
-    recommendations,
-    project_report,
-)
-
-PAGES = {
-    "Dashboard": dashboard,
-    "Network Traffic Analysis": traffic_analysis,
-    "HTTP vs HTTPS Analysis": http_https,
-    "Phishing Message Analyzer": phishing_analyzer,
-    "Phishing Awareness Training": awareness_training,
-    "Security Recommendations": recommendations,
-    "Project Report and Evidence": project_report,
-}
-
 st.sidebar.title("Security Toolkit")
 st.sidebar.caption("Defensive Cybersecurity Education")
-selection = st.sidebar.radio("Navigation", list(PAGES), label_visibility="collapsed")
-PAGES[selection].render()
+
+navigation = st.navigation(
+    [
+        st.Page("pages/dashboard.py", title="Dashboard", default=True),
+        st.Page("pages/traffic_analysis.py", title="Network Traffic Analysis"),
+        st.Page("pages/http_https.py", title="HTTP vs HTTPS Analysis"),
+        st.Page("pages/phishing_analyzer.py", title="Phishing Message Analyzer"),
+        st.Page("pages/awareness_training.py", title="Phishing Awareness Training"),
+        st.Page("pages/recommendations.py", title="Security Recommendations"),
+        st.Page("pages/project_report.py", title="Project Report and Evidence"),
+    ]
+)
+navigation.run()

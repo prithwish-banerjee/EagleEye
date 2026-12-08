@@ -30,3 +30,7 @@ def render():
     ], columns=["Employee safeguard", "How it reduces risk"])
     st.subheader("Employee safeguards")
     st.table(employee)
+
+
+if __name__ == "__main__":
+    render()
